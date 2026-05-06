@@ -1,0 +1,137 @@
+<template>
+    <div class="fitness-container">
+
+        <!-- ── Loading ── -->
+        <template if:true={isLoading}>
+            <div class="loading-state">
+                <lightning-spinner
+                    alternative-text="Loading fitness plan"
+                    size="medium">
+                </lightning-spinner>
+                <p class="loading-text">Loading your fitness plan…</p>
+            </div>
+        </template>
+
+        <!-- ── No Plan (not loading, plan is null) ── -->
+        <template if:true={hasNoPlan}>
+            <div class="empty-state">
+                <div class="empty-icon">🏋️</div>
+                <h3>No Active Fitness Plan</h3>
+                <p>Upload a prescription to generate your personalised
+                   workout plan.</p>
+            </div>
+        </template>
+
+        <!-- ── Plan exists — everything below is guarded by hasPlan ── -->
+        <template if:true={hasPlan}>
+
+            <!-- Header — only rendered when plan is not null -->
+            <div class="plan-header">
+                <div class="header-left">
+                    <span class="plan-icon">🏃</span>
+                    <div>
+                        <h2 class="plan-title">{plan.Plan_Name__c}</h2>
+                        <p class="plan-meta">
+                            {plan.Intensity_Level__c} intensity
+                            &nbsp;·&nbsp;
+                            {plan.Weekly_Sessions__c} sessions/week
+                            &nbsp;·&nbsp;
+                            {plan.Session_Duration_min__c} min each
+                        </p>
+                    </div>
+                </div>
+                <template if:true={plan.Medical_Clearance_Required__c}>
+                    <div class="clearance-badge">
+                        🩺 Medical Clearance Required
+                    </div>
+                </template>
+            </div>
+
+            <!-- Heart Rate Zones -->
+            <template if:true={plan.Heart_Rate_Zones__c}>
+                <div class="hr-zone-bar">
+                    <span class="hr-label">❤️ Target Heart Rate Zone</span>
+                    <span class="hr-value">{plan.Heart_Rate_Zones__c}</span>
+                </div>
+            </template>
+
+            <!-- Weekly Schedule -->
+            <div class="section-heading">Weekly Schedule</div>
+            <div class="day-tabs" role="tablist">
+                <template for:each={days} for:item="day">
+                    <button key={day.key}
+                        class={day.tabClass}
+                        data-day={day.key}
+                        onclick={handleDaySelect}>
+                        {day.label}
+                    </button>
+                </template>
+            </div>
+
+            <template if:true={selectedDayWorkout}>
+                <div class="workout-panel">
+                    <div class="workout-focus">
+                        {selectedDayWorkout.focus}
+                    </div>
+                    <template if:true={hasExercises}>
+                        <template
+                            for:each={selectedDayWorkout.exercises}
+                            for:item="ex">
+                            <div key={ex} class="exercise-card">
+                                <!--<div class="ex-icon">{ex.icon}</div>-->
+                                <div class="ex-details">
+                                    <div class="ex-name">{ex}</div>
+                                    <!--<div class="ex-spec">
+                                        <span class="ex-pill">{ex.sets}</span>
+                                        <span class="ex-pill">{ex.reps}</span>
+                                        <span class="ex-pill">{ex.rest}</span>
+                                    </div>-->
+                                </div>
+                                <!--<div class={ex.intensityClass}>
+                                    {ex.intensity}
+                                </div>  -->
+                            </div>
+                        </template>
+                    </template>
+                    <template if:false={hasExercises}>
+                        <div class="rest-day">😴 Rest Day</div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Exercises to Avoid -->
+            <template if:true={exercisesToAvoidList}>
+                <div class="avoid-section">
+                    <div class="section-heading danger">
+                        ⛔ Exercises to Avoid
+                    </div>
+                    <ul class="avoid-list">
+                        <template
+                            for:each={exercisesToAvoidList}
+                            for:item="ex">
+                            <li key={ex}>{ex}</li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <!-- Rehab Notes -->
+            <template if:true={plan.Rehab_Notes__c}>
+                <div class="rehab-section">
+                    <div class="section-heading">🩹 Rehabilitation Notes</div>
+                    <p class="rehab-text">{plan.Rehab_Notes__c}</p>
+                </div>
+            </template>
+
+            <!-- AI Rationale -->
+            <template if:true={plan.AI_Rationale__c}>
+                <div class="rationale-section">
+                    <div class="section-heading">🤖 Why This Plan</div>
+                    <p class="rationale-text">{plan.AI_Rationale__c}</p>
+                </div>
+            </template>
+
+        </template>
+
+    </div>
+</template>

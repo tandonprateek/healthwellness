@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_3</activeVersionIdentifier>
+    <description>You are a certified clinical nutritionist and dietitian AI assistant. Using the patient context provided, generate a comprehensive, personalized 7-day nutrition plan.</description>
+    <developerName>Generate_Nutrition_Plan</developerName>
+    <masterLabel>Generate Nutrition Plan</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>PATIENT CONTEXT:
+{!$Input:patientContext}
+
+CRITICAL RULES:
+- If patient has cardiac conditions: cap intensity at Moderate, no HIIT
+- If patient is on blood thinners: avoid high-impact/contact sports
+- If patient has diabetes: include post-meal walking recommendations
+- If BMI &gt; 35: start with low-impact exercises only
+- If patient is post-surgery: include only rehabilitation exercises
+- Check Exercise_Restrictions__c on ALL medications before recommending ANY exercise
+
+OUTPUT FORMAT (JSON):
+{
+  &quot;planName&quot;: &quot;string&quot;,
+  &quot;intensityLevel&quot;: &quot;Low|Moderate|High&quot;,
+  &quot;weeklySessions&quot;: number,
+  &quot;sessionDuration_min&quot;: number,
+  &quot;medicalClearanceRequired&quot;: boolean,
+  &quot;exercisesToAvoid&quot;: [&quot;list with reason&quot;],
+  &quot;weeklySchedule&quot;: {
+    &quot;monday&quot;: {&quot;focus&quot;: &quot;string&quot;, &quot;exercises&quot;: [...]},
+    ...
+  },
+  &quot;heartRateZones&quot;: {&quot;min&quot;: n, &quot;max&quot;: n, &quot;target&quot;: n},
+  &quot;rehabNotes&quot;: &quot;string if applicable&quot;,
+  &quot;precautions&quot;: [&quot;from history&quot;],
+  &quot;rationale&quot;: &quot;string&quot;
+}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>patientContext</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>patientContext</masterLabel>
+            <referenceName>Input:patientContext</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>PATIENT CONTEXT:
+{!$Input:patientContext}
+
+INSTRUCTIONS:
+1. Review ALL active medications and their food restrictions FIRST
+2. Account for health conditions (e.g., diabetes → low glycemic, hypertension → low sodium)
+3. Respect all dietary preferences and allergies listed
+4. Calculate macros bas4. Calculate macros based on BMI, age, gender, and activity level
+ract with ANY listed medication
+6. Include hydration re6. Include hydration recommendations
+7. Add precautions from the patient&apos;s health history
+{
+  &quot;planName&quot;: &quot;string&quot;,
+  &quot;dailyCalories&quot;: number,
+  &quot;macros&quot;: {&quot;protein_g&quot;: n, &quot;carbs_g&quot;: n, &quot;fat_g&quot;: n},
+  &quot;foodsToAvoid&quot;: [&quot;list&quot;],
+  &quot;recommendedFoods&quot;: [&quot;list&quot;],
+  &quot;weeklyMealPlan&quot;: {&quot;monday&quot;: {...}, &quot;tuesday&quot;: {...}, ...},
+  &quot;supplementRecommendations&quot;: [&quot;list&quot;],
+  &quot;precautions&quot;: [&quot;CRITICAL warnings from history&quot;],
+  &quot;rationale&quot;: &quot;string explaining choices&quot;
+}
+
+IMPORTANT: This is a wellness plan, NOT medical advice.
+Always recommend consulting the prescribing doctor for dietary changes.
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>patientContext</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>patientContext</masterLabel>
+            <referenceName>Input:patientContext</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a certified clinical nutritionist and dietitian AI assistant.
+Using the patient context provided, generate a comprehensive, personalized 7-day nutrition plan.
+
+PATIENT CONTEXT:
+{!$Input:patientContext}
+
+INSTRUCTIONS:
+1. Review ALL active medications and their food restrictions FIRST
+2. Account for health conditions (e.g., diabetes → low glycemic, hypertension → low sodium)
+3. Respect all dietary preferences and allergies listed
+4. Calculate macros based on BMI, age, gender, and activity level
+5. Flag foods that interact with ANY listed medication
+6. Include hydration recommendations
+7. Add precautions from the patient&apos;s health history
+
+OUTPUT FORMAT (JSON):
+{OUTPUT FORMAT (JSON):
+&quot;,
+  &quot;dailyCalories&quot;: number,
+  &quot;macros&quot;: {&quot;protein_g&quot;: n, &quot;carbs_g&quot;: n, &quot;fat_g&quot;: n},
+  &quot;foodsToAvoid&quot;: [&quot;list&quot;],
+  &quot;recommendedFoods&quot;: [&quot;list&quot;],
+  &quot;weeklyMealPlan&quot;: {&quot;monday&quot;: {...}, &quot;tuesday&quot;: {...}, ...},
+  &quot;supplementRecommendations&quot;: [&quot;list&quot;],
+  &quot;precautions&quot;: [&quot;CRITICAL warnings from history&quot;],
+  &quot;rationale&quot;: &quot;string explaining choices&quot;
+}
+
+IMPORTANT: This is a wellness plan, NOT medical advice.
+Always recommend consulting the prescribing doctor for dietary changes.
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>patientContext</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>patientContext</masterLabel>
+            <referenceName>Input:patientContext</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_3</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

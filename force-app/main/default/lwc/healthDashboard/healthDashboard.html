@@ -1,0 +1,88 @@
+<!-- healthDashboard.html — parent container that composes all child components -->
+<template>
+    <div class="dashboard-container">
+
+        <!-- Top Bar -->
+        <div class="dash-topbar">
+            <div class="patient-info">
+                <lightning-avatar
+                    src=""
+                    fallback-icon-name="standard:person_account"
+                    size="medium"
+                    alternative-text="Patient">
+                </lightning-avatar>
+                <div class="patient-details">
+                    <div class="patient-name">{patientName}</div>
+                    <div class="patient-meta">
+                        BMI {bmi} &nbsp;·&nbsp; {activityLevel} &nbsp;·&nbsp; {bloodType}
+                    </div>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <lightning-badge label={activeConditionsLabel} class="conditions-badge"></lightning-badge>
+                <lightning-badge label={activeMedsLabel}      class="meds-badge"></lightning-badge>
+            </div>
+        </div>
+
+        <!-- Active Prescription Banner -->
+        <template if:true={hasActivePrescription}>
+            <div class="rx-banner">
+                📋 Active prescription uploaded on {rxDate} by {rxDoctor}
+                &nbsp;·&nbsp;
+                <a href="#" onclick={handleViewPrescription}>View details</a>
+            </div>
+        </template>
+
+        <!-- No Consent Warning -->
+        <template if:false={hasConsent}>
+            <div class="consent-warning">
+                ⚠️ AI processing requires your consent. Please update your profile to enable personalised plans.
+            </div>
+        </template>
+
+        <!-- Main Tabs -->
+        <div class="dash-tabs" role="tablist">
+            <button class={tabUpload}   role="tab" data-tab="upload"   onclick={handleTabChange}>📄 Upload Prescription</button>
+            <button class={tabNutrition} role="tab" data-tab="nutrition" onclick={handleTabChange}>🥗 Nutrition Plan</button>
+            <button class={tabFitness}  role="tab" data-tab="fitness"  onclick={handleTabChange}>🏃 Fitness Plan</button>
+            <button class={tabSymptoms} role="tab" data-tab="symptoms" onclick={handleTabChange}>🔍 Symptom Check</button>
+            <button class={tabHistory}  role="tab" data-tab="history"  onclick={handleTabChange}>📈 Health History</button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="dash-panel">
+
+            <template if:true={isUploadTab}>
+                <c-prescription-uploader
+                    patient-id={patientId}
+                    onparsecomplete={handleParseComplete}>
+                </c-prescription-uploader>
+            </template>
+
+            <template if:true={isNutritionTab}>
+                <c-nutrition-plan-viewer patient-id={patientId}></c-nutrition-plan-viewer>
+            </template>
+
+            <template if:true={isFitnessTab}>
+                <c-fitness-plan-viewer patient-id={patientId}></c-fitness-plan-viewer>
+            </template>
+
+            <template if:true={isSymptomsTab}>
+                <c-symptom-checker patient-id={patientId}></c-symptom-checker>
+            </template>
+
+            <template if:true={isHistoryTab}>
+                <c-health-history-timeline patient-id={patientId}></c-health-history-timeline>
+            </template>
+
+        </div>
+
+        <!-- Agentforce Chat Widget (floats bottom-right) -->
+        <template if:true={showAgentChat}>
+            <div class="agent-chat-fab" onclick={toggleChat} title="Ask your Health Coach">
+                🤖
+            </div>
+        </template>
+
+    </div>
+</template>

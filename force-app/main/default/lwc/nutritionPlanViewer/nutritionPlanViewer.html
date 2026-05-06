@@ -1,0 +1,186 @@
+<template>
+    <div class="nutrition-container">
+
+        <!-- ── Loading ── -->
+        <template if:true={isLoading}>
+            <div class="loading-state">
+                <lightning-spinner
+                    alternative-text="Loading nutrition plan"
+                    size="medium">
+                </lightning-spinner>
+                <p class="loading-text">Loading your nutrition plan…</p>
+            </div>
+        </template>
+
+        <!-- ── No Plan (not loading, plan is null) ── -->
+        <template if:true={hasNoPlan}>
+            <div class="empty-state">
+                <div class="empty-icon">🥦</div>
+                <h3>No Active Nutrition Plan</h3>
+                <p>Upload a prescription to generate your
+                   personalised nutrition plan.</p>
+            </div>
+        </template>
+
+        <!-- ── Plan exists — everything below is guarded by hasPlan ── -->
+        <template if:true={hasPlan}>
+
+            <!-- Header — only rendered when plan is not null -->
+            <div class="plan-header">
+                <div class="header-left">
+                    <span class="plan-icon">🥗</span>
+                    <div>
+                        <h2 class="plan-title">{plan.Plan_Name__c}</h2>
+                        <p class="plan-meta">
+                            Generated {formattedDate}
+                            &nbsp;·&nbsp;
+                            <span class={statusClass}>{plan.Status__c}</span>
+                            &nbsp;·&nbsp; Version {plan.Version__c}
+                        </p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        alternative-text="Regenerate"
+                        title="Regenerate Plan"
+                        onclick={handleRegenerate}
+                        class="action-btn">
+                    </lightning-button-icon>
+                    <lightning-button-icon
+                        icon-name="utility:download"
+                        alternative-text="Download"
+                        title="Download Plan"
+                        onclick={handleDownload}
+                        class="action-btn">
+                    </lightning-button-icon>
+                </div>
+            </div>
+
+            <!-- Precautions Banner -->
+            <template if:true={hasPrecautions}>
+                <div class="precautions-banner" role="alert">
+                    <span class="precaution-icon">⚠️</span>
+                    <div class="precaution-content">
+                        <strong>Precautions from your health history</strong>
+                        <ul class="precaution-list">
+                            <template
+                                for:each={precautionsList}
+                                for:item="item">
+                                <li key={item}>{item}</li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Macro Grid -->
+            <div class="macros-grid">
+                <div class="macro-card macro-cal">
+                    <div class="macro-value">{plan.Daily_Calories__c}</div>
+                    <div class="macro-label">kcal / day</div>
+                </div>
+                <div class="macro-card macro-protein">
+                    <div class="macro-value">
+                        {plan.Protein_Target_g__c}
+                        <span class="macro-unit">g</span>
+                    </div>
+                    <div class="macro-label">Protein</div>
+                </div>
+                <div class="macro-card macro-carb">
+                    <div class="macro-value">
+                        {plan.Carb_Target_g__c}
+                        <span class="macro-unit">g</span>
+                    </div>
+                    <div class="macro-label">Carbs</div>
+                </div>
+                <div class="macro-card macro-fat">
+                    <div class="macro-value">
+                        {plan.Fat_Target_g__c}
+                        <span class="macro-unit">g</span>
+                    </div>
+                    <div class="macro-label">Fat</div>
+                </div>
+            </div>
+
+            <!-- Weekly Meal Tabs -->
+            <div class="section-heading">Weekly Meal Plan</div>
+            <div class="day-tabs" role="tablist">
+                <template for:each={days} for:item="day">
+                    <button key={day.key}
+                        role="tab"
+                        class={day.tabClass}
+                        data-day={day.key}
+                        onclick={handleDaySelect}
+                        aria-selected={day.isActive}>
+                        {day.label}
+                    </button>
+                </template>
+            </div>
+
+            <template if:true={selectedDayMeals}>
+                <div class="meals-panel">
+                    <template
+                        for:each={selectedDayMeals}
+                        for:item="meal">
+                        <div key={meal.time} class="meal-card">
+                            <div class="meal-time-badge">{meal.time}</div>
+                            <div class="meal-details">
+                                <div class="meal-name">{meal.name}</div>
+                                <div class="meal-desc">{meal.description}</div>
+                                <div class="meal-macros">
+                                    <span class="meal-macro-pill">
+                                        🔥 {meal.calories} kcal
+                                    </span>
+                                    <span class="meal-macro-pill">
+                                        💪 {meal.protein}g protein
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- Foods to Avoid / Recommended -->
+            <template if:true={foodsToAvoidList}>
+                <div class="two-col-section">
+                    <div class="avoid-panel">
+                        <div class="section-heading danger">
+                            ❌ Foods to Avoid
+                        </div>
+                        <ul class="food-list avoid-list">
+                            <template
+                                for:each={foodsToAvoidList}
+                                for:item="food">
+                                <li key={food}>{food}</li>
+                            </template>
+                        </ul>
+                    </div>
+                    <div class="recommend-panel">
+                        <div class="section-heading success">
+                            ✅ Recommended Foods
+                        </div>
+                        <ul class="food-list recommend-list">
+                            <template
+                                for:each={recommendedFoodsList}
+                                for:item="food">
+                                <li key={food}>{food}</li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </template>
+
+            <!-- AI Rationale -->
+            <template if:true={plan.AI_Rationale__c}>
+                <div class="rationale-section">
+                    <div class="section-heading">🤖 Why This Plan</div>
+                    <p class="rationale-text">{plan.AI_Rationale__c}</p>
+                </div>
+            </template>
+
+        </template>
+
+    </div>
+</template>

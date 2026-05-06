@@ -1,0 +1,161 @@
+<template>
+    <div class="symptom-container">
+
+        <!-- ── Header ── -->
+        <div class="checker-header">
+            <span class="checker-icon">🔍</span>
+            <div>
+                <h2 class="checker-title">Symptom Checker</h2>
+                <p class="checker-sub">
+                    Describe how you are feeling. Our AI will assess your
+                    symptoms in the context of your medications and health history.
+                </p>
+            </div>
+        </div>
+
+        <!-- ── INPUT STATE ── -->
+        <template if:false={hasResult}>
+
+            <!-- Error banner (shown when a previous attempt failed) -->
+            <template if:true={hasError}>
+                <div class="error-banner" role="alert">
+                    ⚠️ {errorMsg}
+                </div>
+            </template>
+
+            <div class="input-section">
+
+                <div class="field-group">
+                    <label class="field-label">
+                        What symptoms are you experiencing?
+                    </label>
+                    <lightning-textarea
+                        name="symptoms"
+                        placeholder="e.g. Headache and dizziness for the past 2 days after starting my new medication..."
+                        value={symptoms}
+                        onchange={handleSymptomsChange}
+                        max-length="2000"
+                        rows="4">
+                    </lightning-textarea>
+                </div>
+
+                <!-- Quick-add chips -->
+                <div class="quick-symptoms">
+                    <p class="quick-label">Quick add:</p>
+                    <template for:each={quickSymptoms} for:item="qs">
+                        <button key={qs}
+                                class="quick-chip"
+                                data-symptom={qs}
+                                onclick={handleQuickSymptom}>
+                            {qs}
+                        </button>
+                    </template>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">
+                        How long have you had these symptoms?
+                    </label>
+                    <lightning-combobox
+                        name="duration"
+                        placeholder="Select duration"
+                        value={duration}
+                        options={durationOptions}
+                        onchange={handleDurationChange}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="disclaimer">
+                    ⚕️ This is a wellness tool, not a medical diagnosis.
+                    Always consult your doctor for persistent or severe symptoms.
+                </div>
+
+                <lightning-button
+                    label="Analyse Symptoms"
+                    variant="brand"
+                    disabled={isAnalysing}
+                    onclick={handleAnalyse}>
+                </lightning-button>
+
+                <template if:true={isAnalysing}>
+                    <div class="analysing-state">
+                        <lightning-spinner
+                            alternative-text="Analysing"
+                            size="small">
+                        </lightning-spinner>
+                        <span>
+                            Analysing against your medications and history…
+                        </span>
+                    </div>
+                </template>
+
+            </div>
+        </template>
+
+        <!-- ── RESULT STATE ── -->
+        <template if:true={hasResult}>
+
+            <!-- Severity card -->
+            <div class={severityCardClass} role="alert">
+                <div class="severity-header">
+                    <span class="severity-icon">{severityIcon}</span>
+                    <div>
+                        <div class="severity-label">Severity Assessment</div>
+                        <div class="severity-level">
+                            {result.severityLevel}
+                        </div>
+                    </div>
+                    <div class="recommended-action">
+                        {recommendedAction}
+                    </div>
+                </div>
+                <p class="urgency-reason">{urgencyReason}</p>
+            </div>
+
+            <!-- Medication side effect warning -->
+            <template if:true={isSideEffect}>
+                <div class="side-effect-alert">
+                    💊 <strong>Possible Medication Side Effect:</strong>
+                    These symptoms may be related to
+                    <em>{relatedMedicine}</em>.
+                    Contact your prescribing doctor.
+                </div>
+            </template>
+
+            <!-- Red flags -->
+            <template if:true={hasRedFlags}>
+                <div class="section-heading danger">
+                    🚨 Red Flags Detected
+                </div>
+                <ul class="red-flag-list">
+                    <template for:each={redFlagsList} for:item="flag">
+                        <li key={flag}>{flag}</li>
+                    </template>
+                </ul>
+            </template>
+
+            <!-- AI Assessment (includes self-care advice appended by Apex) -->
+            <template if:true={assessmentText}>
+                <div class="section-heading">📋 Assessment</div>
+                <p class="assessment-text">{assessmentText}</p>
+            </template>
+
+            <!-- Action buttons -->
+            <div class="result-actions">
+                <lightning-button
+                    label="Check Again"
+                    variant="neutral"
+                    onclick={handleReset}>
+                </lightning-button>
+                <lightning-button
+                    label="Save to History"
+                    variant="success"
+                    onclick={handleSave}
+                    disabled={isSaving}>
+                </lightning-button>
+            </div>
+
+        </template>
+
+    </div>
+</template>

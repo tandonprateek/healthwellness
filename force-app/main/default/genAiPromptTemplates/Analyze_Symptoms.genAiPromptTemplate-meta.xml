@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_2</activeVersionIdentifier>
+    <description>You are a medical triage AI assistant. Analyze reported symptoms in the context of the patient&apos;s current medications and known health conditions.</description>
+    <developerName>Analyze_Symptoms</developerName>
+    <masterLabel>Analyze Symptoms</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>REPORTED SYMPTOMS: {!$Input:symptoms}
+DURATION: {!$Input:duration}
+CURRENT MEDICATIONS: {!$Input:medications}
+
+ANALYSIS INSTRUCTIONS:
+1. Check if symptoms match side effects of ANY current medication
+2. Check if symptoms could indicate worsening of known conditions
+3. Identify any RED FLAG symptoms requiring emergency care
+4. Assess overall severity: Mild / Moderate / Severe / Emergency
+5. Suggest appropriate action
+
+OUTPUT FORMAT (JSON):
+{
+  &quot;severityLevel&quot;: &quot;Mild|Moderate|Severe|Emergency&quot;,
+  &quot;assessment&quot;: &quot;detailed analysis&quot;,
+  &quot;possibleCauses&quot;: [&quot;list&quot;],
+  &quot;isMedicationSideEffect&quot;: boolean,
+  &quot;relatedMedicationName&quot;: &quot;string or null&quot;,
+  &quot;redFlags&quot;: [&quot;list or empty&quot;],
+  &quot;recommendedAction&quot;: &quot;Monitor|See Doctor|ER Immediately&quot;,
+  &quot;urgencyReason&quot;: &quot;string&quot;,
+  &quot;selfCareAdvice&quot;: [&quot;list if severity = Mild/Moderate&quot;]
+}
+
+EMERGENCY OVERRIDE: If symptoms indicate stroke, heart attack, severe allergic 
+reaction, or breathing difficulty → ALWAYS return severity = Emergency 
+regardless of duration.
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>symptoms</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>symptoms</masterLabel>
+            <referenceName>Input:symptoms</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>duration</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>duration</masterLabel>
+            <referenceName>Input:duration</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>medications</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>medications</masterLabel>
+            <referenceName>Input:medications</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a medical triage AI assistant. Analyse the reported symptoms in the context of the patient&apos;s current medications.
+
+REPORTED SYMPTOMS:
+{!Input:symptoms}
+
+DURATION:
+{!Input:duration}
+
+CURRENT MEDICATIONS:
+{!Input:medications}
+
+INSTRUCTIONS:
+1. Check if the symptoms match known side effects of any listed medication.
+2. Identify any red flag symptoms requiring emergency care.
+3. Assess overall severity: Mild, Moderate, Severe, or Emergency.
+4. Suggest the appropriate action.
+
+Return ONLY a valid JSON object. No markdown, no backticks, no explanation text before or after. Exactly this structure:
+
+{
+ &quot;severityLevel&quot;: &quot;Mild or Moderate or Severe or Emergency&quot;,
+ &quot;assessment&quot;: &quot;Your detailed assessment here&quot;,
+ &quot;possibleCauses&quot;: [&quot;cause 1&quot;, &quot;cause 2&quot;],
+ &quot;isMedicationSideEffect&quot;: true or false,
+ &quot;relatedMedicationName&quot;: &quot;Medicine name or null&quot;,
+ &quot;redFlags&quot;: [&quot;flag 1&quot;] or [],
+ &quot;recommendedAction&quot;: &quot;Monitor or See Doctor or ER Immediately&quot;,
+ &quot;urgencyReason&quot;: &quot;One sentence explaining urgency level&quot;,
+ &quot;selfCareAdvice&quot;: [&quot;advice 1&quot;, &quot;advice 2&quot;] or []
+}
+
+EMERGENCY OVERRIDE: If symptoms suggest stroke, heart attack, severe allergic reaction, or difficulty breathing, always return severityLevel Emergency regardless of duration.
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>symptoms</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>symptoms</masterLabel>
+            <referenceName>Input:symptoms</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>duration</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>duration</masterLabel>
+            <referenceName>Input:duration</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>medications</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>medications</masterLabel>
+            <referenceName>Input:medications</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_2</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

@@ -1,0 +1,169 @@
+/* nutritionPlanViewer.css */
+
+.nutrition-container { font-family: var(--lwc-fontFamily, sans-serif); }
+
+/* Header */
+.plan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: #f0fdf4;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid #bbf7d0;
+}
+.header-left    { display: flex; align-items: center; gap: 0.75rem; }
+.plan-icon      { font-size: 2rem; }
+.plan-title     { margin: 0; font-size: 1.1rem; font-weight: 700; color: #14532d; }
+.plan-meta      { margin: 0; font-size: 0.75rem; color: #6b7280; margin-top: 2px; }
+.header-actions { display: flex; gap: 0.5rem; }
+
+/* Status badge */
+.status-badge { padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.status-active    { background: #dcfce7; color: #166534; }
+.status-draft     { background: #fef9c3; color: #713f12; }
+.status-archived  { background: #f3f4f6; color: #6b7280; }
+
+/* Precautions banner */
+.precautions-banner {
+    display: flex;
+    gap: 0.75rem;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    padding: 0.875rem 1rem;
+    margin-bottom: 1rem;
+}
+.precaution-icon    { font-size: 1.25rem; flex-shrink: 0; }
+.precaution-content { font-size: 0.8125rem; color: #92400e; }
+.precaution-list    { margin: 6px 0 0 1rem; padding: 0; }
+.precaution-list li { margin-bottom: 3px; }
+
+/* Loading / empty */
+.loading-state, .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #6b7280;
+}
+.empty-icon { font-size: 3rem; margin-bottom: 0.75rem; }
+.loading-text { margin-top: 1rem; font-size: 0.875rem; }
+
+/* Macro grid */
+.macros-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+@media (max-width: 600px) { .macros-grid { grid-template-columns: repeat(2, 1fr); } }
+.macro-card {
+    border-radius: 10px;
+    padding: 1rem 0.75rem;
+    text-align: center;
+    border: 1.5px solid transparent;
+}
+.macro-cal     { background: #fff7ed; border-color: #fed7aa; }
+.macro-protein { background: #eff6ff; border-color: #bfdbfe; }
+.macro-carb    { background: #f0fdf4; border-color: #bbf7d0; }
+.macro-fat     { background: #fdf4ff; border-color: #e9d5ff; }
+.macro-value   { font-size: 1.5rem; font-weight: 800; color: #1f2937; line-height: 1; }
+.macro-unit    { font-size: 0.875rem; font-weight: 400; }
+.macro-label   { font-size: 0.6875rem; color: #6b7280; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+/* Section heading */
+.section-heading {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #374151;
+    margin: 1.25rem 0 0.75rem;
+}
+.section-heading.danger  { color: #dc2626; }
+.section-heading.success { color: #16a34a; }
+
+/* Day tabs */
+.day-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid #e5e7eb;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+}
+.day-tab {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #6b7280;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+}
+.day-tab:hover { color: #16a34a; }
+.day-tab--active { color: #16a34a; border-bottom-color: #16a34a; }
+
+/* Meals panel */
+.meals-panel   { display: flex; flex-direction: column; gap: 0.75rem; }
+.meal-card {
+    display: flex;
+    gap: 1rem;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 0.875rem 1rem;
+    transition: box-shadow 0.2s;
+}
+.meal-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.meal-time-badge {
+    flex-shrink: 0;
+    background: #f0fdf4;
+    color: #166534;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    height: fit-content;
+    margin-top: 2px;
+}
+.meal-name  { font-weight: 600; font-size: 0.9375rem; color: #111827; }
+.meal-desc  { font-size: 0.8125rem; color: #6b7280; margin-top: 3px; }
+.meal-macros{ display: flex; gap: 0.5rem; margin-top: 6px; flex-wrap: wrap; }
+.meal-macro-pill {
+    font-size: 0.6875rem;
+    background: #f3f4f6;
+    border-radius: 12px;
+    padding: 2px 8px;
+    color: #4b5563;
+}
+
+/* Two-col section */
+.two-col-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+@media (max-width: 600px) { .two-col-section { grid-template-columns: 1fr; } }
+.food-list       { padding-left: 1.25rem; margin: 0.5rem 0 0; }
+.food-list li    { font-size: 0.875rem; padding: 2px 0; }
+.avoid-list li   { color: #dc2626; }
+.recommend-list li { color: #16a34a; }
+
+/* Rationale */
+.rationale-section { margin-top: 1.25rem; }
+.rationale-text {
+    font-size: 0.875rem;
+    color: #4b5563;
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 1rem;
+    line-height: 1.7;
+    border: 1px solid #e5e7eb;
+}

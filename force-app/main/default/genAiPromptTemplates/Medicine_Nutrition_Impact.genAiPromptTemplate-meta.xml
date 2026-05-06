@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_1</activeVersionIdentifier>
+    <developerName>Medicine_Nutrition_Impact</developerName>
+    <masterLabel>Medicine_Nutrition_Impact</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a clinical pharmacist.
+ 
+Medicine: {!Input:medicineName}
+ 
+Return ONLY valid JSON, no markdown:
+ 
+{
+  &quot;nutritionImpact&quot;: &quot;2-3 sentences on nutritional considerations, food interactions, and dietary advice for a patient taking this medication&quot;
+}
+ 
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>medicineName</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>medicineName</masterLabel>
+            <referenceName>Input:medicineName</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

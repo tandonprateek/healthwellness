@@ -1,0 +1,212 @@
+<template>
+    <div class="uploader-container">
+
+        <!-- ── Header ── -->
+        <div class="uploader-header">
+            <span class="uploader-icon">📋</span>
+            <div>
+                <h2 class="uploader-title">Upload Prescription</h2>
+                <p class="uploader-sub">
+                    Upload your prescription as a PDF or Excel file.
+                    Our AI will extract your medications, conditions, and
+                    generate personalised health plans automatically.
+                </p>
+            </div>
+        </div>
+
+        <!-- ── Consent Gate ── -->
+        <template if:false={hasConsent}>
+            <div class="consent-block" role="alert">
+                <span class="consent-icon">🔒</span>
+                <div>
+                    <strong>AI Consent Required</strong>
+                    <p>To process your prescription with AI, please enable AI processing
+                       consent in your Patient Profile settings.</p>
+                </div>
+            </div>
+        </template>
+
+        <!-- ── IDLE / UPLOAD STATE ── -->
+        <template if:true={isIdle}>
+            <template if:true={hasConsent}>
+
+                <!-- Drag-and-drop zone -->
+                <div class={dropZoneClass}
+                     ondragover={handleDragOver}
+                     ondragleave={handleDragLeave}
+                     ondrop={handleDrop}
+                     role="button"
+                     tabindex="0"
+                     aria-label="Drop prescription file here or click to browse"
+                     onclick={handleZoneClick}>
+
+                    <div class="drop-icon">📄</div>
+                    <p class="drop-primary">Drag & drop your prescription here</p>
+                    <p class="drop-secondary">or</p>
+
+                    <!-- Hidden file input triggered by zone click -->
+                    <label class="browse-btn" for="fileInput">Browse Files</label>
+                    <input  type="file"
+                            id="fileInput"
+                            class="hidden-input"
+                            accept=".pdf,.xlsx,.xls"
+                            onchange={handleFileInputChange} />
+
+                    <p class="drop-hint">Supported formats: PDF, Excel (.xlsx, .xls) · Max 5 MB</p>
+                </div>
+
+                <!-- ── OR: use Salesforce native file upload (fallback) ── -->
+                <div class="divider"><span>or use Salesforce file picker</span></div>
+
+                <div class="sf-uploader-wrap">
+                    <lightning-file-upload
+                        label=""
+                        name="prescriptionFile"
+                        accept={acceptedFormats}
+                        record-id={patientId}
+                        onuploadfinished={handleSalesforceUpload}
+                        multiple="false">
+                    </lightning-file-upload>
+                </div>
+
+                <!-- Previous prescriptions list -->
+                <template if:true={hasPreviousPrescriptions}>
+                    <div class="previous-section">
+                        <div class="previous-label">📂 Previously Uploaded</div>
+                        <ul class="previous-list">
+                            <template for:each={previousPrescriptions} for:item="rx">
+                                <li key={rx.Id} class="previous-item">
+                                    <span class="prev-icon">{rx.fileIcon}</span>
+                                    <span class="prev-name">{rx.File_Name__c}</span>
+                                    <span class={rx.statusClass}>{rx.Parse_Status__c}</span>
+                                    <span class="prev-date">{rx.formattedDate}</span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </template>
+
+            </template>
+        </template>
+
+        <!-- ── UPLOADING STATE ── -->
+        <template if:true={isUploading}>
+            <div class="progress-card">
+                <div class="progress-icon spin">⏳</div>
+                <p class="progress-title">Uploading file…</p>
+                <p class="progress-sub">{selectedFileName}</p>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" style={uploadProgressStyle}></div>
+                </div>
+                <p class="progress-pct">{uploadProgress}%</p>
+            </div>
+        </template>
+
+        <!-- ── PARSING STATE ── -->
+        <template if:true={isParsing}>
+            <div class="progress-card parsing">
+                <div class="progress-icon pulse">🤖</div>
+                <p class="progress-title">Analysing prescription with AI…</p>
+                <p class="progress-sub">Extracting medications, conditions and doctor details</p>
+
+                <div class="parse-steps">
+                    <template for:each={parseSteps} for:item="step">
+                        <div key={step.label} class={step.stepClass}>
+                            <span class="step-indicator">{step.indicator}</span>
+                            <span class="step-label">{step.label}</span>
+                        </div>
+                    </template>
+                </div>
+
+                <p class="progress-note">This usually takes 10–30 seconds.</p>
+            </div>
+        </template>
+
+        <!-- ── COMPLETE STATE ── -->
+        <template if:true={isComplete}>
+            <div class="result-card success">
+                <div class="result-icon">✅</div>
+                <h3 class="result-title">Prescription Processed!</h3>
+                <p class="result-sub">
+                    We found <strong>{extractedMedicineCount} medication(s)</strong>
+                    and <strong>{extractedConditionCount} condition(s)</strong>.
+                    Your personalised plans are being generated now.
+                </p>
+
+                <!-- Extracted medicines preview -->
+                <template if:true={hasExtractedMedicines}>
+                    <div class="extracted-section">
+                        <div class="extracted-label">💊 Medications Detected</div>
+                        <div class="medicine-chips">
+                            <template for:each={extractedMedicines} for:item="med">
+                                <span key={med.Medicine_Name__c} class="med-chip">
+                                    {med.Medicine_Name__c}
+                                    <span class="med-dosage">{med.dosage}</span>
+                                </span>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Extracted conditions preview -->
+                <template if:true={hasExtractedConditions}>
+                    <div class="extracted-section">
+                        <div class="extracted-label">🏥 Conditions Detected</div>
+                        <div class="condition-chips">
+                            <template for:each={extractedConditions} for:item="cond">
+                                <span key={cond.Condition_Name__c} class="cond-chip">{cond.Condition_Name__c}</span>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Prescribing doctor -->
+                <template if:true={prescribingDoctor}>
+                    <p class="doctor-line">
+                        🩺 Prescribed by <strong>{prescribingDoctor}</strong>
+                        <template if:true={prescriptionDate}>
+                            &nbsp;on {prescriptionDate}
+                        </template>
+                    </p>
+                </template>
+
+                <div class="result-actions">
+                    <lightning-button
+                        label="Upload Another"
+                        variant="neutral"
+                        onclick={handleReset}>
+                    </lightning-button>
+                    <lightning-button
+                        label="View My Plans →"
+                        variant="brand"
+                        onclick={handleViewPlans}>
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ── ERROR STATE ── -->
+        <template if:true={isError}>
+            <div class="result-card error">
+                <div class="result-icon">❌</div>
+                <h3 class="result-title">Processing Failed</h3>
+                <p class="result-sub">{errorMessage}</p>
+                <div class="error-tips">
+                    <p class="tips-label">💡 Things to try:</p>
+                    <ul>
+                        <li>Ensure the file is a valid PDF or Excel document</li>
+                        <li>Check the file is not password-protected</li>
+                        <li>File size should be under 5 MB</li>
+                        <li>Try a different file format (PDF vs Excel)</li>
+                    </ul>
+                </div>
+                <lightning-button
+                    label="Try Again"
+                    variant="brand"
+                    onclick={handleReset}>
+                </lightning-button>
+            </div>
+        </template>
+
+    </div>
+</template>

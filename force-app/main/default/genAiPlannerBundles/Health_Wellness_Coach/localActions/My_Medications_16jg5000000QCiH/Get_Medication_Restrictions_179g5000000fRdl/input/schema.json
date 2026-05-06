@@ -1,0 +1,14 @@
+{
+  "required" : [ "patientId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "patientId" : {
+      "title" : "Patient Id",
+      "description" : "patientId",
+      "lightning:type" : "lightning__recordIdType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

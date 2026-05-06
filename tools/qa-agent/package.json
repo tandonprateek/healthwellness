@@ -1,0 +1,12 @@
+{
+  "name": "qa-agent",
+  "version": "0.1.0",
+  "description": "QA helper to scaffold Apex test skeletons and flow test plans",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "scan": "node index.js scan"
+  },
+  "author": "",
+  "license": "MIT"
+}

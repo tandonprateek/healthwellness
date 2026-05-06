@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_1</activeVersionIdentifier>
+    <description>You are a medical records parser. Extract structured information from the following prescription text.</description>
+    <developerName>Structure_Prescription_Text</developerName>
+    <masterLabel>Structure Prescription Text</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>RAW PRESCRIPTION TEXT:
+{!$Input:rawText}
+
+Extract and return ONLY valid JSON (no markdown, no preamble):
+{
+  &quot;prescribingDoctor&quot;: &quot;string&quot;,
+  &quot;prescriptionDate&quot;: &quot;YYYY-MM-DD or null&quot;,
+  &quot;patientName&quot;: &quot;string or null&quot;,
+  &quot;diagnosis&quot;: &quot;string or null&quot;,
+  &quot;icd10Code&quot;: &quot;string or null&quot;,
+  &quot;medicines&quot;: [
+    {
+      &quot;name&quot;: &quot;string&quot;,
+      &quot;genericName&quot;: &quot;string or null&quot;,
+      &quot;dosage&quot;: &quot;string&quot;,
+      &quot;frequency&quot;: &quot;string&quot;,
+      &quot;duration&quot;: &quot;string&quot;,
+      &quot;instructions&quot;: &quot;string&quot;,
+      &quot;foodRestrictions&quot;: &quot;string or null&quot;,
+      &quot;sideEffects&quot;: &quot;string or null&quot;
+    }
+  ],
+  &quot;labTests&quot;: [&quot;list or empty&quot;],
+  &quot;followUpDate&quot;: &quot;YYYY-MM-DD or null&quot;,
+  &quot;clinicalNotes&quot;: &quot;string or null&quot;
+}
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>rawText</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>rawText</masterLabel>
+            <referenceName>Input:rawText</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

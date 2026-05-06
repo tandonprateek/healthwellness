@@ -1,0 +1,89 @@
+/* healthHistoryTimeline.css */
+.timeline-container { font-family: var(--lwc-fontFamily, sans-serif); }
+
+.timeline-header {
+    display: flex; align-items: center; gap: 0.875rem;
+    padding: 1rem 1.25rem; background: #fdf4ff;
+    border-radius: 10px; margin-bottom: 1.25rem; border: 1px solid #e9d5ff;
+}
+.tl-icon  { font-size: 2rem; flex-shrink: 0; }
+.tl-title { margin: 0; font-size: 1.1rem; font-weight: 700; color: #4a1d96; }
+.tl-sub   { margin: 3px 0 0; font-size: 0.75rem; color: #7c3aed; }
+.filter-select { margin-left: auto; min-width: 140px; }
+
+/* Precautions summary */
+.precautions-summary {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+    padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+}
+.precautions-title {
+    font-size: 0.875rem; font-weight: 700; color: #374151; margin-bottom: 0.875rem;
+}
+.precautions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+}
+.prec-card {
+    border-radius: 8px; padding: 0.75rem 0.875rem; border: 1.5px solid transparent;
+}
+.prec-card--green  { background: #f0fdf4; border-color: #86efac; }
+.prec-card--blue   { background: #eff6ff; border-color: #93c5fd; }
+.prec-card--orange { background: #fff7ed; border-color: #fb923c; }
+.prec-card--red    { background: #fef2f2; border-color: #fca5a5; }
+.prec-card--gray   { background: #f9fafb; border-color: #e5e7eb; }
+.prec-category {
+    font-size: 0.625rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; color: #6b7280; margin-bottom: 3px;
+}
+.prec-text   { font-size: 0.8125rem; font-weight: 600; color: #111827; line-height: 1.4; }
+.prec-reason { font-size: 0.75rem; color: #6b7280; margin-top: 3px; line-height: 1.4; }
+
+/* Timeline */
+.loading-state { text-align: center; padding: 2rem; }
+.timeline      { position: relative; padding-left: 2rem; }
+.timeline::before {
+    content: ''; position: absolute; left: 9px; top: 8px;
+    bottom: 8px; width: 2px; background: #e5e7eb;
+}
+
+.timeline-item {
+    position: relative; margin-bottom: 1.25rem; display: flex; gap: 1rem;
+}
+.tl-dot {
+    position: absolute; left: -1.825rem; top: 12px;
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2.5px solid white; box-shadow: 0 0 0 1.5px currentColor;
+    flex-shrink: 0; z-index: 1;
+}
+.tl-dot--green  { background: #22c55e; color: #22c55e; }
+.tl-dot--blue   { background: #3b82f6; color: #3b82f6; }
+.tl-dot--red    { background: #ef4444; color: #ef4444; }
+.tl-dot--orange { background: #f97316; color: #f97316; }
+.tl-dot--yellow { background: #eab308; color: #eab308; }
+.tl-dot--gray   { background: #9ca3af; color: #9ca3af; }
+
+.tl-card {
+    flex: 1; background: #fff; border: 1px solid #e5e7eb;
+    border-radius: 10px; padding: 0.875rem 1rem;
+    transition: box-shadow 0.2s;
+}
+.tl-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.tl-card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.375rem;
+}
+.tl-event-type {
+    font-size: 0.6875rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; color: #7c3aed;
+}
+.tl-date        { font-size: 0.75rem; color: #9ca3af; }
+.tl-description { font-size: 0.875rem; color: #374151; margin: 0; line-height: 1.5; }
+.tl-precaution  {
+    margin-top: 0.5rem; font-size: 0.75rem; color: #7c3aed;
+    background: #fdf4ff; border-radius: 6px; padding: 6px 10px; border: 1px solid #e9d5ff;
+}
+.tl-prec-label  { font-weight: 700; margin-right: 4px; }
+
+.empty-timeline { text-align: center; padding: 2rem; color: #9ca3af; font-size: 0.875rem; }
+.load-more-row  { text-align: center; padding: 1rem 0; }

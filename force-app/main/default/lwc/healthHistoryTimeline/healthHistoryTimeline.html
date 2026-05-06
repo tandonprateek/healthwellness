@@ -1,0 +1,80 @@
+<!-- healthHistoryTimeline.html -->
+<template>
+    <div class="timeline-container">
+
+        <div class="timeline-header">
+            <span class="tl-icon">📈</span>
+            <div>
+                <h2 class="tl-title">Health History</h2>
+                <p class="tl-sub">Your complete health journey and AI-generated precautions</p>
+            </div>
+            <lightning-combobox
+                class="filter-select"
+                name="filter"
+                placeholder="All Events"
+                value={filterType}
+                options={filterOptions}
+                onchange={handleFilterChange}>
+            </lightning-combobox>
+        </div>
+
+        <!-- Precautions Summary -->
+        <template if:true={hasPrecautions}>
+            <div class="precautions-summary">
+                <div class="precautions-title">🛡️ Current Precautions from AI</div>
+                <div class="precautions-grid">
+                    <template for:each={precautions} for:item="p">
+                        <div key={p.precaution} class={p.cardClass}>
+                            <div class="prec-category">{p.category}</div>
+                            <div class="prec-text">{p.precaution}</div>
+                            <div class="prec-reason">{p.reason}</div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Timeline -->
+        <template if:true={isLoading}>
+            <div class="loading-state">
+                <lightning-spinner alternative-text="Loading history" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <div class="timeline">
+                <template for:each={filteredHistory} for:item="entry">
+                    <div key={entry.Id} class="timeline-item">
+                        <div class={entry.dotClass}></div>
+                        <div class="tl-card">
+                            <div class="tl-card-header">
+                                <span class="tl-event-type">{entry.Event_Type__c}</span>
+                                <span class="tl-date">{entry.formattedDate}</span>
+                            </div>
+                            <p class="tl-description">{entry.Event_Description__c}</p>
+                            <template if:true={entry.AI_Precautions__c}>
+                                <div class="tl-precaution">
+                                    <span class="tl-prec-label">AI Note:</span>
+                                    {entry.AI_Precautions__c}
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isEmpty}>
+                    <div class="empty-timeline">
+                        <p>No health history events yet. Upload a prescription to get started.</p>
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Load More -->
+        <template if:true={hasMore}>
+            <div class="load-more-row">
+                <lightning-button label="Load More" variant="neutral" onclick={handleLoadMore}></lightning-button>
+            </div>
+        </template>
+    </div>
+</template>

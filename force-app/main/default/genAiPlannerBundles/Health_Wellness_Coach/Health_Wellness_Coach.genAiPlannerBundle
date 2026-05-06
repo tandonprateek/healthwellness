@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <attributeMappings>
+        <attributeName>Nutrition_Diet_Help_16jg5000000QCiH.Get_Active_Nutrition_Plan_179g5000000fF37.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Nutrition_Diet_Help_16jg5000000QCiH.Get_Medication_Restrictions_179g5000000fF37.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Nutrition_Diet_Help_16jg5000000QCiH.Get_Health_History_and_Precautions_179g5000000fF37.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Fitness_Workout_Help_16jg5000000QCiH.Get_Active_Fitness_Plan_179g5000000fRaX.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Fitness_Workout_Help_16jg5000000QCiH.Get_Medication_Restrictions_179g5000000fRaX.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Fitness_Workout_Help_16jg5000000QCiH.Get_Health_History_and_Precautions_179g5000000fRaX.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Symptom_Check_16jg5000000QCiH.Create_Symptom_Check_179g5000000fRc9.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>Symptom_Check_16jg5000000QCiH.Get_Medication_Restrictions_179g5000000fRc9.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>My_Medications_16jg5000000QCiH.Get_Medication_Restrictions_179g5000000fRdl.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>My_Medications_16jg5000000QCiH.Get_Health_History_and_Precautions_179g5000000fRdl.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>My_Health_History_Progress_16jg5000000QCiH.Get_Health_History_and_Precautions_179g5000000fRfN.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>My_Health_History_Progress_16jg5000000QCiH.Get_Active_Nutrition_Plan_179g5000000fRfN.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <attributeMappings>
+        <attributeName>My_Health_History_Progress_16jg5000000QCiH.Get_Active_Fitness_Plan_179g5000000fRfN.input_patientId</attributeName>
+        <attributeType>CustomPluginFunctionAttribute</attributeType>
+        <mappingTargetName>currentRecordId</mappingTargetName>
+        <mappingType>Variable</mappingType>
+    </attributeMappings>
+    <description>AI-powered health coach for personalised nutrition, fitness, and symptom guidance based on patient prescriptions and medical history.</description>
+    <localActionLinks>
+        <genAiFunctionName>AnswerQuestionsWithKnowledge_16jg5000000QCiH</genAiFunctionName>
+    </localActionLinks>
+    <localTopicLinks>
+        <genAiPluginName>Fitness_Workout_Help_16jg5000000QCiH</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>GeneralFAQ_16jg5000000QCiH</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>My_Health_History_Progress_16jg5000000QCiH</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>My_Medications_16jg5000000QCiH</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Nutrition_Diet_Help_16jg5000000QCiH</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>Symptom_Check_16jg5000000QCiH</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>Fitness_Workout_Help_16jg5000000QCiH</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Patient asks about workouts, exercises, gym, physical activity, walking, cardio, weights, yoga, rehabilitation, sports, or activity level.</description>
+        <developerName>Fitness_Workout_Help_16jg5000000QCiH</developerName>
+        <genAiPluginInstructions>
+            <description>Always call &quot;Get Active Fitness Plan&quot; first. Check Medical_Clearance_Required before suggesting exercise. Never suggest HIIT or high-impact exercises without verifying conditions. Reference heart rate zones when discussing cardio.</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Get_Active_Fitness_Plan_179g5000000fRaX</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Medication_Restrictions_179g5000000fRaX</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Health_History_and_Precautions_179g5000000fRaX</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Get_Health_History_and_Precautions_179g5000000fRaX</fullName>
+            <description>Returns the last 10 health events and AI-generated precautions for a patient. Use this to personalise advice based on recurring patterns.</description>
+            <developerName>Get_Health_History_and_Precautions_179g5000000fRaX</developerName>
+            <invocationTarget>AgentforceHistoryAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Health_History_and_Precautions</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Health History and Precautions</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Get_Active_Fitness_Plan_179g5000000fRaX</fullName>
+            <description>Returns the active fitness plan JSON for a patient including weekly schedule, exercises to avoid, heart rate zones, and rehab notes.</description>
+            <developerName>Get_Active_Fitness_Plan_179g5000000fRaX</developerName>
+            <invocationTarget>AgentforceFitnessPlanAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Active_Fitness_Plan</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Active Fitness Plan</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Get_Medication_Restrictions_179g5000000fRaX</fullName>
+            <description>Returns all active medications with food restrictions, exercise restrictions, drug interactions, and side effects. Use this before giving any nutrition or fitness advice.</description>
+            <developerName>Get_Medication_Restrictions_179g5000000fRaX</developerName>
+            <invocationTarget>AgentforceMedicineAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Medication_Restrictions</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Medication Restrictions</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localDeveloperName>Fitness_Workout_Help</localDeveloperName>
+        <masterLabel>Fitness &amp; Workout Help</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Patient asks about workouts, exercises, gym, physical activity, walking, cardio, weights, yoga, rehabilitation, sports, or activity level.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>Nutrition_Diet_Help_16jg5000000QCiH</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Meals, food restrictions, calorie targets, weekly plans</description>
+        <developerName>Nutrition_Diet_Help_16jg5000000QCiH</developerName>
+        <genAiPluginInstructions>
+            <description>ALWAYS call &quot;Get Medication Restrictions&quot; before answering any food-related question. Then call &quot;Get Active Nutrition Plan&quot; to get the actual plan. Explain meals in simple, friendly language. List foods to avoid with the reason (e.g. &quot;Avoid alcohol — interacts with Metformin&quot;).</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Get_Active_Nutrition_Plan_179g5000000fF37</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Medication_Restrictions_179g5000000fF37</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Health_History_and_Precautions_179g5000000fF37</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Get_Active_Nutrition_Plan_179g5000000fF37</fullName>
+            <description>Returns the active nutrition plan JSON for a patient. Use this when the patient asks about their diet, meals, or foods to eat/avoid.</description>
+            <developerName>Get_Active_Nutrition_Plan_179g5000000fF37</developerName>
+            <invocationTarget>AgentforceHealthActions</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Active_Nutrition_Plan</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Active Nutrition Plan</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Get_Medication_Restrictions_179g5000000fF37</fullName>
+            <description>Returns all active medications with food restrictions, exercise restrictions, drug interactions, and side effects. Use this before giving any nutrition or fitness advice.</description>
+            <developerName>Get_Medication_Restrictions_179g5000000fF37</developerName>
+            <invocationTarget>AgentforceMedicineAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Medication_Restrictions</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Medication Restrictions</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Get_Health_History_and_Precautions_179g5000000fF37</fullName>
+            <description>Returns the last 10 health events and AI-generated precautions for a patient. Use this to personalise advice based on recurring patterns.</description>
+            <developerName>Get_Health_History_and_Precautions_179g5000000fF37</developerName>
+            <invocationTarget>AgentforceHistoryAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Health_History_and_Precautions</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Health History and Precautions</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localDeveloperName>Nutrition_Diet_Help</localDeveloperName>
+        <masterLabel>Nutrition &amp; Diet Help</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Patient asks about meals, diet, food to eat or avoid, calorie targets, macros, weekly meal plan, supplements, weight management, or hunger.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>My_Medications_16jg5000000QCiH</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Patient asks about their medications, what a specific drug does, side effects, when to take medication, drug interactions, what to avoid while on a medication, or missed doses.</description>
+        <developerName>My_Medications_16jg5000000QCiH</developerName>
+        <genAiPluginInstructions>
+            <description>Call &quot;Get Medication Restrictions&quot; to get the full medication list. Explain in simple language, not medical jargon. Group information as: What it does / When to take it / What to avoid / Side effects to watch for. If patient mentions a possible side effect, also route to the Symptom Triage topic.</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Get_Medication_Restrictions_179g5000000fRdl</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Health_History_and_Precautions_179g5000000fRdl</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Get_Medication_Restrictions_179g5000000fRdl</fullName>
+            <description>Returns all active medications with food restrictions, exercise restrictions, drug interactions, and side effects. Use this before giving any nutrition or fitness advice.</description>
+            <developerName>Get_Medication_Restrictions_179g5000000fRdl</developerName>
+            <invocationTarget>AgentforceMedicineAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Medication_Restrictions</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Medication Restrictions</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Get_Health_History_and_Precautions_179g5000000fRdl</fullName>
+            <description>Returns the last 10 health events and AI-generated precautions for a patient. Use this to personalise advice based on recurring patterns.</description>
+            <developerName>Get_Health_History_and_Precautions_179g5000000fRdl</developerName>
+            <invocationTarget>AgentforceHistoryAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Health_History_and_Precautions</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Health History and Precautions</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localDeveloperName>My_Medications</localDeveloperName>
+        <masterLabel>My Medications</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Patient asks about their medications, what a specific drug does, side effects, when to take medication, drug interactions, what to avoid while on a medication, or missed doses.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>My_Health_History_Progress_16jg5000000QCiH</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Patient asks about their health history, past plans, medical conditions, progress over time, recurring issues, precautions, or what has changed in their health.</description>
+        <developerName>My_Health_History_Progress_16jg5000000QCiH</developerName>
+        <genAiPluginInstructions>
+            <description>Call &quot;Get Health History and Precautions&quot; first. Highlight any recurring patterns (e.g. repeated headaches). Present precautions clearly using bullet points. Acknowledge positive progress. Keep tone warm and encouraging.</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Get_Health_History_and_Precautions_179g5000000fRfN</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Active_Nutrition_Plan_179g5000000fRfN</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Active_Fitness_Plan_179g5000000fRfN</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Get_Health_History_and_Precautions_179g5000000fRfN</fullName>
+            <description>Returns the last 10 health events and AI-generated precautions for a patient. Use this to personalise advice based on recurring patterns.</description>
+            <developerName>Get_Health_History_and_Precautions_179g5000000fRfN</developerName>
+            <invocationTarget>AgentforceHistoryAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Health_History_and_Precautions</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Health History and Precautions</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Get_Active_Nutrition_Plan_179g5000000fRfN</fullName>
+            <description>Returns the active nutrition plan JSON for a patient. Use this when the patient asks about their diet, meals, or foods to eat/avoid.</description>
+            <developerName>Get_Active_Nutrition_Plan_179g5000000fRfN</developerName>
+            <invocationTarget>AgentforceHealthActions</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Active_Nutrition_Plan</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Active Nutrition Plan</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Get_Active_Fitness_Plan_179g5000000fRfN</fullName>
+            <description>Returns the active fitness plan JSON for a patient including weekly schedule, exercises to avoid, heart rate zones, and rehab notes.</description>
+            <developerName>Get_Active_Fitness_Plan_179g5000000fRfN</developerName>
+            <invocationTarget>AgentforceFitnessPlanAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Active_Fitness_Plan</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Active Fitness Plan</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localDeveloperName>My_Health_History_Progress</localDeveloperName>
+        <masterLabel>My Health History &amp; Progress</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Patient asks about their health history, past plans, medical conditions, progress over time, recurring issues, precautions, or what has changed in their health.</scope>
+    </localTopics>
+    <localTopics>
+        <fullName>GeneralFAQ_16jg5000000QCiH</fullName>
+        <canEscalate>false</canEscalate>
+        <description>This topic is for helping answer customer&apos;s questions by searching through the knowledge articles and providing information from those articles. The questions can be about the company and its products, policies or business procedures</description>
+        <developerName>GeneralFAQ_16jg5000000QCiH</developerName>
+        <genAiPluginInstructions>
+            <description>If the customer&apos;s question is too vague or general, ask for more details and clarification to give a better answer.</description>
+            <developerName>requestmoredetails</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>request-more-details</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If you are unable to help the customer even after asking clarifying questions, ask if they want to escalate this issue to a live agent.</description>
+            <developerName>unabletohelpafterclarifying</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>unable-to-help-after-clarifying</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>If you are unable to answer customer&apos;s questions, ask if they want to escalate this issue to a live agent.</description>
+            <developerName>unabletoanswerquestions</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>unable-to-answer-questions</masterLabel>
+            <sortOrder>2</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Never provide generic information, advice or troubleshooting steps, unless retrieved from searching knowledge articles.</description>
+            <developerName>avoidgenericinformation</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>avoid-generic-information</masterLabel>
+            <sortOrder>3</sortOrder>
+        </genAiPluginInstructions>
+        <genAiPluginInstructions>
+            <description>Include sources in your response when available from the knowledge articles, otherwise proceed without them.</description>
+            <developerName>includearticlesources</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>include-article-sources</masterLabel>
+            <sortOrder>4</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>AnswerQuestionsWithKnowledge_179g5000000fEqD</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>AnswerQuestionsWithKnowledge_179g5000000fEqD</fullName>
+            <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+            <developerName>AnswerQuestionsWithKnowledge_179g5000000fEqD</developerName>
+            <invocationTarget>streamKnowledgeSearch</invocationTarget>
+            <invocationTargetType>standardInvocableAction</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+            <masterLabel>Answer Questions with Knowledge</masterLabel>
+            <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+            <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+        </localActions>
+        <localDeveloperName>GeneralFAQ</localDeveloperName>
+        <masterLabel>General FAQ</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Your job is solely to help with issues and answer questions about the company, its products, procedures, or policies by searching knowledge articles.</scope>
+        <source>SvcCopilotTmpl__GeneralFAQ</source>
+    </localTopics>
+    <localTopics>
+        <fullName>Symptom_Check_16jg5000000QCiH</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Patient reports any symptom, pain, discomfort, feeling sick, feeling unwell, headache, nausea, fever, chest pain, shortness of breath, or any physical complaint.</description>
+        <developerName>Symptom_Check_16jg5000000QCiH</developerName>
+        <genAiPluginInstructions>
+            <description>ALWAYS call &quot;Create Symptom Check&quot; FIRST — never respond to symptoms without recording them. For Emergency: immediately say to call emergency services. For Severe: advise urgent doctor visit. Check if symptoms could be medication side effects.</description>
+            <developerName>instruction_1</developerName>
+            <language xsi:nil="true"/>
+            <masterLabel>Instruction 1</masterLabel>
+            <sortOrder>0</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>Create_Symptom_Check_179g5000000fRc9</functionName>
+        </localActionLinks>
+        <localActionLinks>
+            <functionName>Get_Medication_Restrictions_179g5000000fRc9</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>Create_Symptom_Check_179g5000000fRc9</fullName>
+            <description>Records patient symptoms, runs AI triage, and returns severity assessment. Call this whenever a patient describes any health symptom or complaint.</description>
+            <developerName>Create_Symptom_Check_179g5000000fRc9</developerName>
+            <invocationTarget>AgentforceSymptomAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Create_Symptom_Check</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Create Symptom Check</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localActions>
+            <fullName>Get_Medication_Restrictions_179g5000000fRc9</fullName>
+            <description>Returns all active medications with food restrictions, exercise restrictions, drug interactions, and side effects. Use this before giving any nutrition or fitness advice.</description>
+            <developerName>Get_Medication_Restrictions_179g5000000fRc9</developerName>
+            <invocationTarget>AgentforceMedicineAction</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+            <localDeveloperName>Get_Medication_Restrictions</localDeveloperName>
+            <mappingAttributes>
+                <label>patientId</label>
+                <name>input_patientId</name>
+                <parameterName>patientId</parameterName>
+                <parameterType>input</parameterType>
+            </mappingAttributes>
+            <masterLabel>Get Medication Restrictions</masterLabel>
+            <progressIndicatorMessage>Loading</progressIndicatorMessage>
+        </localActions>
+        <localDeveloperName>Symptom_Check</localDeveloperName>
+        <masterLabel>Symptom Check</masterLabel>
+        <pluginType>Topic</pluginType>
+        <scope>Patient reports any symptom, pain, discomfort, feeling sick, feeling unwell, headache, nausea, fever, chest pain, shortness of breath, or any physical complaint.</scope>
+    </localTopics>
+    <masterLabel>Health Wellness Coach</masterLabel>
+    <plannerActions>
+        <fullName>AnswerQuestionsWithKnowledge_16jg5000000QCiH</fullName>
+        <description>Answers questions about company policies and procedures, troubleshooting steps, or product information. For example: “What is your return policy?” “How do I fix an issue?” or “What features does a product have?”</description>
+        <developerName>AnswerQuestionsWithKnowledge_16jg5000000QCiH</developerName>
+        <invocationTarget>streamKnowledgeSearch</invocationTarget>
+        <invocationTargetType>standardInvocableAction</invocationTargetType>
+        <isConfirmationRequired>false</isConfirmationRequired>
+        <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+        <localDeveloperName>AnswerQuestionsWithKnowledge</localDeveloperName>
+        <masterLabel>Answer Questions with Knowledge</masterLabel>
+        <progressIndicatorMessage>Getting answers</progressIndicatorMessage>
+        <source>EmployeeCopilot__AnswerQuestionsWithKnowledge</source>
+    </plannerActions>
+    <plannerSurfaces>
+        <adaptiveResponseAllowed>true</adaptiveResponseAllowed>
+        <callRecordingAllowed>false</callRecordingAllowed>
+        <surface>SurfaceAction__Messaging</surface>
+        <surfaceType>Messaging</surfaceType>
+    </plannerSurfaces>
+    <plannerType>AiCopilot__ReAct</plannerType>
+</GenAiPlannerBundle>

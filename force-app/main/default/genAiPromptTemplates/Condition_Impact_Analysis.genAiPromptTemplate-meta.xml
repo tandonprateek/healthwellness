@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_1</activeVersionIdentifier>
+    <developerName>Condition_Impact_Analysis</developerName>
+    <masterLabel>Condition_Impact_Analysis</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a clinical nutrition and exercise specialist.
+ 
+Condition: {!Input:conditionName}
+ICD-10: {!Input:icd10Code}
+Chronic: {!Input:isChronic}
+Severity: {!Input:severity}
+ 
+Return ONLY valid JSON, no markdown:
+ 
+{
+  &quot;dietImpact&quot;: &quot;2-3 sentences on dietary considerations for this condition&quot;,
+  &quot;exerciseImpact&quot;: &quot;2-3 sentences on exercise considerations and any restrictions&quot;
+}
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>conditionName</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>conditionName</masterLabel>
+            <referenceName>Input:conditionName</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>icd10Code</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>icd10Code</masterLabel>
+            <referenceName>Input:icd10Code</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>isChronic</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>isChronic</masterLabel>
+            <referenceName>Input:isChronic</referenceName>
+            <required>true</required>
+        </inputs>
+        <inputs>
+            <apiName>severity</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>severity</masterLabel>
+            <referenceName>Input:severity</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

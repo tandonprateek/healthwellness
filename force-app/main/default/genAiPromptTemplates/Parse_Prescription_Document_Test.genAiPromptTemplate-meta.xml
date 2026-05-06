@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_3</activeVersionIdentifier>
+    <developerName>Parse_Prescription_Document_Test</developerName>
+    <masterLabel>Parse_Prescription_Document_Test</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are a medical records parser extracting data from a prescription document.
+
+ 
+Otherwise extract all information and return ONLY valid JSON, no markdown, no extra text:
+ 
+{
+ &quot;prescribingDoctor&quot;: &quot;name or null&quot;,
+ &quot;prescriptionDate&quot;: &quot;YYYY-MM-DD or null&quot;,
+ &quot;patientName&quot;: &quot;name or null&quot;,
+ &quot;diagnosis&quot;: &quot;primary diagnosis or null&quot;,
+ &quot;icd10Code&quot;: &quot;ICD-10 code or null&quot;,
+ &quot;clinicalNotes&quot;: &quot;notes or null&quot;,
+ &quot;followUpDate&quot;: &quot;YYYY-MM-DD or null&quot;,
+ &quot;labTests&quot;: [],
+ &quot;medicines&quot;: [
+  {
+   &quot;name&quot;: &quot;medicine name&quot;,
+   &quot;genericName&quot;: &quot;generic name or null&quot;,
+   &quot;dosage&quot;: &quot;e.g. 500mg&quot;,
+   &quot;frequency&quot;: &quot;e.g. Twice daily&quot;,
+   &quot;duration&quot;: &quot;e.g. 90 days or null&quot;,
+   &quot;instructions&quot;: &quot;e.g. Take with food or null&quot;,
+   &quot;foodRestrictions&quot;: &quot;foods to avoid or null&quot;,
+   &quot;exerciseRestrictions&quot;: &quot;activity restrictions or null&quot;,
+   &quot;sideEffects&quot;: &quot;side effects or null&quot;
+  }
+ ]
+}
+ 
+Rules:
+- medicines array must never be null, use [] if none found
+- Extract ALL medicines even if formatting is inconsistent
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>inputFIle</apiName>
+            <definition>SOBJECT://ContentDocument</definition>
+            <masterLabel>inputFIle</masterLabel>
+            <referenceName>Input:inputFIle</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_1</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a medical records parser extracting data from a prescription document.
+
+ 
+Otherwise extract all information and return ONLY valid JSON, no markdown, no extra text:
+ 
+{
+ &quot;prescribingDoctor&quot;: &quot;name or null&quot;,
+ &quot;prescriptionDate&quot;: &quot;YYYY-MM-DD or null&quot;,
+ &quot;patientName&quot;: &quot;name or null&quot;,
+ &quot;diagnosis&quot;: &quot;primary diagnosis or null&quot;,
+ &quot;icd10Code&quot;: &quot;ICD-10 code or null&quot;,
+ &quot;clinicalNotes&quot;: &quot;notes or null&quot;,
+ &quot;followUpDate&quot;: &quot;YYYY-MM-DD or null&quot;,
+ &quot;labTests&quot;: [],
+ &quot;medicines&quot;: [
+  {
+   &quot;name&quot;: &quot;medicine name&quot;,
+   &quot;genericName&quot;: &quot;generic name or null&quot;,
+   &quot;dosage&quot;: &quot;e.g. 500mg&quot;,
+   &quot;frequency&quot;: &quot;e.g. Twice daily&quot;,
+   &quot;duration&quot;: &quot;e.g. 90 days or null&quot;,
+   &quot;instructions&quot;: &quot;e.g. Take with food or null&quot;,
+   &quot;foodRestrictions&quot;: &quot;foods to avoid or null&quot;,
+   &quot;exerciseRestrictions&quot;: &quot;activity restrictions or null&quot;,
+   &quot;sideEffects&quot;: &quot;side effects or null&quot;
+  }
+ ]
+}
+ 
+Rules:
+- medicines array must never be null, use [] if none found
+- Extract ALL medicines even if formatting is inconsistent
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>inputFIle</apiName>
+            <definition>SOBJECT://ContentDocument</definition>
+            <masterLabel>inputFIle</masterLabel>
+            <referenceName>Input:inputFIle</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT4OmniMini</primaryModel>
+        <status>Draft</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_2</versionIdentifier>
+    </templateVersions>
+    <templateVersions>
+        <content>You are a medical records parser extracting data from a prescription document.
+
+ 
+Otherwise extract all information and return ONLY valid JSON, no markdown, no extra text:
+ 
+{
+ &quot;prescribingDoctor&quot;: &quot;name or null&quot;,
+ &quot;prescriptionDate&quot;: &quot;YYYY-MM-DD or null&quot;,
+ &quot;patientName&quot;: &quot;name or null&quot;,
+ &quot;diagnosis&quot;: &quot;primary diagnosis or null&quot;,
+ &quot;icd10Code&quot;: &quot;ICD-10 code or null&quot;,
+ &quot;clinicalNotes&quot;: &quot;notes or null&quot;,
+ &quot;followUpDate&quot;: &quot;YYYY-MM-DD or null&quot;,
+ &quot;labTests&quot;: [],
+ &quot;medicines&quot;: [
+  {
+   &quot;name&quot;: &quot;medicine name&quot;,
+   &quot;genericName&quot;: &quot;generic name or null&quot;,
+   &quot;dosage&quot;: &quot;e.g. 500mg&quot;,
+   &quot;frequency&quot;: &quot;e.g. Twice daily&quot;,
+   &quot;duration&quot;: &quot;e.g. 90 days or null&quot;,
+   &quot;instructions&quot;: &quot;e.g. Take with food or null&quot;,
+   &quot;foodRestrictions&quot;: &quot;foods to avoid or null&quot;,
+   &quot;exerciseRestrictions&quot;: &quot;activity restrictions or null&quot;,
+   &quot;sideEffects&quot;: &quot;side effects or null&quot;
+  }
+ ]
+}
+ 
+Rules:
+- medicines array must never be null, use [] if none found
+- Extract ALL medicines even if formatting is inconsistent
+
+</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>inputFIle</apiName>
+            <definition>SOBJECT://ContentDocument</definition>
+            <masterLabel>inputFIle</masterLabel>
+            <referenceName>Input:inputFIle</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultBedrockAnthropicClaude45Haiku</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>lFO0FyPSH6CSfLKJpBTPiULToE1LqmVgpqPS3fzK1Dc=_3</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

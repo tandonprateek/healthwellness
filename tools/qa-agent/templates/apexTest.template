@@ -1,0 +1,15 @@
+@isTest
+private class {{CLASSNAME}}Test {
+
+    @isTest static void test{{CLASSNAME}}_basic() {
+        // Arrange: TODO create necessary test data
+
+        // Act
+        Test.startTest();
+        // TODO: Call methods under test. Example:
+        // {{CALL_EXAMPLE}}
+        Test.stopTest();
+
+        // Assert: TODO add assertions
+    }
+}

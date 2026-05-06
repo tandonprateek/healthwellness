@@ -1,0 +1,28 @@
+{
+  "required" : [ "patientId", "symptoms" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "duration" : {
+      "title" : "Symptom Duration",
+      "description" : "duration",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "patientId" : {
+      "title" : "Patient Id",
+      "description" : "patientId",
+      "lightning:type" : "lightning__recordIdType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "symptoms" : {
+      "title" : "Reported Symptoms",
+      "description" : "symptoms",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}
